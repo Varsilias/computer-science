@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>MemFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <header class="p-4 border-b border-gray-700">
+        <h1 class="text-xl font-bold">MemFlow</h1>
+        <p class="text-sm text-gray-400">CPU, cache, and memory intuition</p>
+    </header>
+
+    <main class="grid grid-cols-12 gap-4 p-4">
+
+    <!-- LEFT PANEL -->
+    <section class="col-span-3 bg-gray-800 rounded-lg p-4 flex flex-col">
+        <h2 class="font-semibold mb-3">Code</h2>
+    
+        <textarea class="flex-1 bg-gray-900 text-xs p-2 rounded border border-gray-700 font-mono">
+    x := a + b
+        </textarea>
+    
+        <label class="mt-2 flex items-center gap-2 text-xs">
+            <input type="checkbox" id="escapeToggle" />
+            x escapes
+        </label>
+    
+        <button id="stepBtn" class="mt-2 bg-blue-600 text-xs py-1 rounded">
+            Instruction Step
+        </button>
+    
+        <hr class="my-3 border-gray-700">
+    
+        <h3 class="text-xs font-semibold">Cache Experiment</h3>
+    
+        <label class="text-xs mt-1">
+            Stride: <span id="strideValue">1</span>
+        </label>
+    
+        <input id="strideSlider" type="range" min="1" max="64" value="1">
+    
+        <div class="mt-2 text-xs">
+            Hits: <span id="hitCount">0</span><br>
+            Misses: <span id="missCount">0</span>
+        </div>
+    
+        <button id="cacheStepBtn" class="mt-2 bg-green-600 text-xs py-1 rounded">
+            Cache Step
+        </button>
+    
+        <!-- NEW: Scenario selector -->
+        <hr class="my-3 border-gray-700">
+    
+        <h3 class="text-xs font-semibold">Scenario</h3>
+    
+        <select id="scenarioSelect" class="mt-1 bg-gray-900 text-xs p-1 rounded border border-gray-700"></select>
+    
+        <!-- NEW: Scenario explanation -->
+        <div class="mt-2 bg-gray-900 border border-gray-700 rounded p-2 text-xs space-y-2">
+            <div>
+                <strong>Description</strong>
+                <div id="scenarioDesc" class="text-gray-300"></div>
+            </div>
+    
+            <div>
+                <strong>What to look for</strong>
+                <div id="scenarioObserve" class="text-gray-300"></div>
+            </div>
+    
+            <div>
+                <strong>Why it matters</strong>
+                <div id="scenarioWhy" class="text-gray-300"></div>
+            </div>
+        </div>
+        <button id="resetScenarioBtn" class="mt-2 bg-gray-700 hover:bg-gray-600 text-xs py-1 rounded">
+            Reset Scenario
+        </button>
+
+    </section>
+
+
+        <!-- CPU PACKAGE -->
+        <section class="col-span-6 bg-gray-800 rounded-lg p-4">
+            <h2 class="font-semibold mb-3">CPU Package (2 Cores)</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <!-- CORE 0 -->
+                <div class="bg-gray-900 rounded-lg p-3">
+                    <h3 class="text-xs font-semibold mb-2">Core 0</h3>
+
+                    <div class="grid grid-cols-2 gap-2">
+
+                        <div class="cpu-box">Fetch</div>
+                        <div class="cpu-box">Decode</div>
+
+                        <div class="cpu-box col-span-2">
+                            Registers
+                            <div id="cpuRegValues" class="mt-2 flex flex-wrap"></div>
+                        </div>
+
+                        <div class="cpu-box">ALU</div>
+                        <div class="cpu-box">Load / Store</div>
+
+                        <div class="memory-box col-span-2">
+                            L1 Cache
+                            <div id="l1Lines" class="mt-2"></div>
+                        </div>
+
+                        <div class="memory-box col-span-2">
+                            L2 Cache
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CORE 1 (visual only for now) -->
+                <div class="bg-gray-900 rounded-lg p-3 opacity-60">
+                    <h3 class="text-xs font-semibold mb-2">Core 1</h3>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="cpu-box">Fetch</div>
+                        <div class="cpu-box">Decode</div>
+                        <div class="cpu-box col-span-2">Registers</div>
+                        <div class="cpu-box">ALU</div>
+                        <div class="cpu-box">Load / Store</div>
+                        <div class="memory-box col-span-2">L1 Cache</div>
+                        <div class="memory-box col-span-2">L2 Cache</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SHARED L3 -->
+            <div class="memory-box mt-4">
+                Shared L3 Cache
+            </div>
+        </section>
+
+        <!-- MAIN MEMORY -->
+        <section class="col-span-3 bg-gray-800 rounded-lg p-4">
+            <h2 class="font-semibold mb-3">Main Memory (RAM)</h2>
+            <div id="ramLines"></div>
+        </section>
+
+        <!-- STACK / HEAP -->
+        <section class="col-span-12 bg-gray-800 rounded-lg p-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div id="stack" class="memory-area">
+                    <h3 class="text-sm font-semibold mb-2">Stack</h3>
+                </div>
+                <div id="heap" class="memory-area">
+                    <h3 class="text-sm font-semibold mb-2">Heap</h3>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
