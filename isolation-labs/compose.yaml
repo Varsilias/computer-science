@@ -1,0 +1,67 @@
+services:
+  pg16:
+    image: postgres:16
+    container_name: pg16
+    volumes:
+      - ./data/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      POSTGRES_USER: pg16_user
+      POSTGRES_PASSWORD: pg16_password
+      POSTGRES_DB: pg16_db
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg16_user -d pg16_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  pg19:
+    image: postgres:19
+    container_name: pg19
+    volumes:
+      - ./data/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      POSTGRES_USER: pg19_user
+      POSTGRES_PASSWORD: pg19_password
+      POSTGRES_DB: pg19_db
+    ports:
+      - "5433:5433"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg19_user -d pg19_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  my84:
+    image: mysql:8.4
+    container_name: my84
+    volumes:
+      - ./data/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      MYSQL_USER: my84_user
+      MYSQL_PASSWORD: my84_password
+      MYSQL_ROOT_PASSWORD: my84_password
+      MYSQL_DATABASE: my84_db
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u my84_user -p my84_password -e 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  my97:
+    image: mysql:9.7
+    container_name: my97
+    volumes:
+      - ./data/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      MYSQL_USER: my97_user
+      MYSQL_PASSWORD: my97_password
+      MYSQL_ROOT_PASSWORD: my97_password
+      MYSQL_DATABASE: my97_db
+    ports:
+      - "3307:3307"
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u my97_user -p my97_password -e 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

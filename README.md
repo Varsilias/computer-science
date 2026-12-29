@@ -1,2 +1,2 @@
-# computer-science
-Computer Science Concepts + Practical Learning from first principle
+# Technical Experiments
+This is where I stop rushing through implementation, take my time to investigate ideas and formulate my opinions
